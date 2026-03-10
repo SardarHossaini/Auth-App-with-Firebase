@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/screens/signup_screen.dart';
+import 'package:auth_app_with_firebase/screen/signup_screen.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
