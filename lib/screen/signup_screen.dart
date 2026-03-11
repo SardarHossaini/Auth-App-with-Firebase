@@ -21,6 +21,12 @@ class _SignupScreenState extends State<SignupScreen>
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
+  String name = "", email = "", phone = "", password = "";
+  TextEditingController nameController = new TextEditingController();
+  TextEditingController emailController = new TextEditingController();
+  TextEditingController phoneController = new TextEditingController();
+  TextEditingController passwordController = new TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -185,6 +191,7 @@ class _SignupScreenState extends State<SignupScreen>
                     children: [
                       /// Full Name Field
                       TextFormField(
+                        controller: nameController,
                         style: TextStyle(color: primaryBlack),
                         decoration: InputDecoration(
                           hintText: 'Full name',
@@ -228,6 +235,7 @@ class _SignupScreenState extends State<SignupScreen>
 
                       /// Email Field
                       TextFormField(
+                        controller: emailController,
                         keyboardType: TextInputType.emailAddress,
                         style: TextStyle(color: primaryBlack),
                         decoration: InputDecoration(
@@ -272,6 +280,7 @@ class _SignupScreenState extends State<SignupScreen>
 
                       /// Phone Number Field
                       TextFormField(
+                        controller: phoneController,
                         keyboardType: TextInputType.phone,
                         style: TextStyle(color: primaryBlack),
                         decoration: InputDecoration(
@@ -316,6 +325,7 @@ class _SignupScreenState extends State<SignupScreen>
 
                       /// Password Field
                       TextFormField(
+                        controller: passwordController,
                         obscureText: _obscurePassword,
                         style: TextStyle(color: primaryBlack),
                         decoration: InputDecoration(
