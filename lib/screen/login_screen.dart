@@ -1,4 +1,6 @@
+import 'package:auth_app_with_firebase/screen/home_screen.dart';
 import 'package:auth_app_with_firebase/screen/signup_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -11,6 +13,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen>
     with SingleTickerProviderStateMixin {
   bool _obscurePassword = true;
+  String email = '', password = '';
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -21,6 +24,41 @@ class _LoginScreenState extends State<LoginScreen>
 
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
+
+  userLogin() async {
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.green,
+          content: Text("Welcome back to your account"),
+        ),
+      );
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => HomeScreen()),
+      );
+    } on FirebaseAuthException catch (e) {
+      if (e.code == "invalid-email") {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.orangeAccent,
+            content: Text("invalid email"),
+          ),
+        );
+      } else if (e.code == "invalid-credential") {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.orangeAccent,
+            content: Text("Your password or email is wrong."),
+          ),
+        );
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -331,7 +369,14 @@ class _LoginScreenState extends State<LoginScreen>
                         ),
                         child: ElevatedButton(
                           onPressed: () {
-                            // Handle login
+                            if (_emailController.text != "" &&
+                                _passwordController.text != "") {
+                              setState(() {
+                                email = _emailController.text;
+                                password = _passwordController.text;
+                              });
+                            }
+                            userLogin();
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.transparent,

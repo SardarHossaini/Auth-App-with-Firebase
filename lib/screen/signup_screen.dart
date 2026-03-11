@@ -1,3 +1,4 @@
+import 'package:auth_app_with_firebase/screen/home_screen.dart';
 import 'package:auth_app_with_firebase/screen/login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -35,9 +36,13 @@ class _SignupScreenState extends State<SignupScreen>
             .createUserWithEmailAndPassword(email: email, password: password);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: Colors.greenAccent,
+            backgroundColor: Colors.green,
             content: Text("User created successfully"),
           ),
+        );
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => HomeScreen()),
         );
       } on FirebaseAuthException catch (e) {
         if (e.code == "weak-password") {
