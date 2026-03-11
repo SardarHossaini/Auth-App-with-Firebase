@@ -524,7 +524,14 @@ class _SignupScreenState extends State<SignupScreen>
                         ),
                         child: ElevatedButton(
                           onPressed: () {
-                            // Handle sign up
+                            if (emailController.text != "" &&
+                                passwordController.text != "") {
+                              setState(() {
+                                email = emailController.text;
+                                password = passwordController.text;
+                              });
+                              register();
+                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.transparent,
